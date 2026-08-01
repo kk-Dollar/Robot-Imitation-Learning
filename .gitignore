@@ -1,0 +1,31 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Large external content — NOT committed. Clone/download it separately.
+# Each dir keeps a small README (committed) explaining how to fetch it.
+# ─────────────────────────────────────────────────────────────────────────────
+third_party/*
+!third_party/README.md
+datasets/*
+!datasets/README.md
+models/*
+!models/README.md
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Generated / runtime artifacts
+# ─────────────────────────────────────────────────────────────────────────────
+outputs/
+dataflows/out/
+**/__pycache__/
+*.pyc
+*.egg-info/
+MUJOCO_LOG.TXT
+*.socket
+*.log
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Editor / local / OS
+# ─────────────────────────────────────────────────────────────────────────────
+.vscode/
+.claude/
+.idea/
+.DS_Store
+*.swp

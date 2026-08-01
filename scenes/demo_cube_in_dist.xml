@@ -1,0 +1,51 @@
+<!--
+Our scene: a copy of third_party/openarm_mujoco/v2/demo.xml with ONE change —
+the orange cube starts at Y=-0.14 (mean of the training grasp distribution)
+instead of Y=0.00 (center). The pretrained ACT policy was trained with the cube
+on the right side (grasp points Y in [-0.22,-0.09], mean -0.14); demo.xml's
+centered cube is ~14cm out of that distribution, so the policy reaches to the
+right and misses. This puts the cube back where the policy expects it.
+
+cell.xml is referenced by absolute path so this file can live outside the
+openarm_mujoco source tree; cell.xml's own meshdir="assets" still resolves
+relative to its own location.
+-->
+<mujoco model="openarm_bimanual cell demo (cube in-distribution)">
+  <visual>
+    <!-- MuJoCo's <headlight> is GLOBAL and is NOT inherited through <attach>, so
+         attaching cell.xml here silently reverts to the DIM default headlight
+         (diffuse 0.4 ambient 0.1) instead of cell.xml's own (diffuse 0.6 ambient
+         0.3). The dataset was rendered with cell.xml's bright headlight, so we
+         MUST restate it here or every camera renders ~10% too dark -> render gap
+         that degrades the vision policy. (2026-08-01 root-cause fix.) -->
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <quality shadowsize="8192"/>
+    <global offwidth="1280" offheight="720"/>
+  </visual>
+
+  <asset>
+    <model name="cell" file="../third_party/openarm_mujoco/v2/cell.xml"/>
+  </asset>
+  <worldbody>
+    <attach model="cell" prefix=""/>
+
+    <!-- EXPERIMENT (2026-08-01): moved toward the RIGHT arm (-Y) and slightly
+         forward (+X) to meet where the gripper actually closes in closed-loop.
+         Baseline was (0.46, 0.00). -Y = right-arm side (black frame at +Y shows
+         on image LEFT), +X = forward/away from base. Refine after watching. -->
+    <body name="orange_cube" pos="0.48 -0.12 1.05">
+      <freejoint/>
+      <geom type="box" size="0.02 0.02 0.02" rgba="1.0 0.4 0.0 1"
+            mass="0.05" friction="1 0.5 0.01" contype="1" conaffinity="1"/>
+    </body>
+
+    <body name="black_frame" pos="0.47 0.15 1.005">
+      <geom type="box" pos="0 0 0.005"    size="0.07 0.07 0.005" rgba="0.1 0.1 0.1 1" contype="1" conaffinity="1"/>
+      <geom type="box" pos="0.065 0 0.02"  size="0.005 0.07 0.02" rgba="0.1 0.1 0.1 1" contype="1" conaffinity="1"/>
+      <geom type="box" pos="-0.065 0 0.02" size="0.005 0.07 0.02" rgba="0.1 0.1 0.1 1" contype="1" conaffinity="1"/>
+      <geom type="box" pos="0 0.065 0.02"  size="0.06 0.005 0.02" rgba="0.1 0.1 0.1 1" contype="1" conaffinity="1"/>
+      <geom type="box" pos="0 -0.065 0.02" size="0.06 0.005 0.02" rgba="0.1 0.1 0.1 1" contype="1" conaffinity="1"/>
+    </body>
+  </worldbody>
+
+</mujoco>
