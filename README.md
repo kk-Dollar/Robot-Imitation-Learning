@@ -4,6 +4,14 @@ A hands-on lab for **learning imitation learning on robot manipulation in simula
 training and evaluating **ACT** (Action Chunking Transformer) policies with
 [Hugging Face LeRobot](https://github.com/huggingface/lerobot) and **MuJoCo**.
 
+<p align="center">
+  <a href="https://github.com/kk-Dollar/Projects_demo/blob/main/aloha_act/media/aloha_act_eval.mp4">
+    <img src="https://raw.githubusercontent.com/kk-Dollar/Projects_demo/main/aloha_act/media/aloha_act_preview.gif" width="520" alt="ACT policy transferring a cube between two ALOHA arms" />
+  </a>
+  <br/>
+  <sub>▶ <b>Demo:</b> ACT running closed-loop on ALOHA cube transfer, with a live success counter (click for the full video)</sub>
+</p>
+
 It is built around **two tracks, on purpose** — one that works, and one that teaches you
 *why things break*:
 
